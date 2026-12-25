@@ -1,4 +1,4 @@
-# DynamicDialogV2
+# DynamicDialogV3
 
 > Animated dialogue & choice UI for Minecraft Bedrock 1.21.100+
 > Compatible with Qssentials v1.1+ (EssPlugin registration)
