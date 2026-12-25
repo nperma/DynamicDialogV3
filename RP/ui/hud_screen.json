@@ -1,370 +1,894 @@
 {
   "namespace": "hud",
-
   "hud_actionbar_text": {
     "type": "image",
-    "size":["100%",
-      "100%"],
+    "size": [
+      "100%",
+      "100%"
+    ],
     "texture": "textures/ui/Black",
     "alpha": 0,
-    "controls":[{
-      "default": {
-        "type": "image",
-        "size": ["100%c + 12px",
-          "100%c + 5px"],
-        "offset": [0,
-          "50%-68px"],
-        "texture": "textures/ui/hud_tip_text_background",
-        "alpha": "@hud.anim_actionbar_text_background_alpha_out",
-        "controls": [{
-          "actionbar_message": {
-            "type": "label",
-            "anchor_from": "center",
-            "anchor_to": "center",
-            "color": "$tool_tip_text",
-            "enable_profanity_filter": true,
-            "layer": 31,
-            "text": "$actionbar_text",
-            "localize": false,
-            "alpha": "@hud.anim_actionbar_text_alpha_out"
-          }
-        }],
-        "property_bag": {
-          "#act": "$actionbar_text"
-        },
-        "bindings":[{
-          "binding_type": "view",
-          "source_property_name": "(not(('%.7s' * #act) = 'dialog:'))",
-          "target_property_name": "#visible"
-        }]
-      }
-    },
+    "controls": [
+      {
+        "default": {
+          "type": "image",
+          "size": [
+            "100%c + 12px",
+            "100%c + 5px"
+          ],
+          "offset": [
+            0,
+            "50%-68px"
+          ],
+          "texture": "textures/ui/hud_tip_text_background",
+          "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+          "controls": [
+            {
+              "actionbar_message": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "color": "$tool_tip_text",
+                "enable_profanity_filter": true,
+                "layer": 31,
+                "text": "$actionbar_text",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out"
+              }
+            }
+          ],
+          "property_bag": {
+            "#act": "$actionbar_text"
+          },
+          "bindings": [
+            {
+              "binding_type": "view",
+              "source_property_name": "(not(('%.7s' * #act) = 'dialog:'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
       {
         "dialogue": {
-          "type": "panel",
-          "size":[280,
-            64],
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "100%c",
+            64
+          ],
           "property_bag": {
             "#actt": "$actionbar_text"
           },
-          "controls":[{
-            "background": {
-              "type": "image",
-              "size":["100%",
-                "100%"],
-              "layer": 1,
-              "bindings":[{
-                "binding_type": "view",
-                "source_control_name": "dialogue",
-                "resolve_sibling_scope": true,
-                "source_property_name": "#background",
-                "target_property_name": "#texture"
-              }]
-            }
-          },
+          "controls": [
             {
-              "dialogue_stack": {
-                "type": "stack_panel",
-                "orientation": "horizontal",
-                "size":["100%-10px",
-                  "100%-10px"],
-                "controls":[{
-                  "avatar": {
-                    "type": "image",
-                    "size":[50,
-                      "100%"],
-                    "layer": 2,
-                    "bindings":[ {
-                      "binding_type": "view",
-                      "source_control_name": "dialogue_stack",
-                      "resolve_sibling_scope": true,
-                      "source_property_name": "(not (#icon=''))",
-                      "target_property_name": "#visible"
-                    },
-                      {
-                        "binding_type": "view",
-                        "source_control_name": "dialogue_stack",
-                        "resolve_sibling_scope": true,
-                        "source_property_name": "#icon",
-                        "target_property_name": "#texture"
-                      }]
+              "shake_right": {
+                "type": "panel",
+                "size": [
+                  4,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not((#pose - 'SR') = #pose))",
+                    "target_property_name": "#visible",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
                   }
-                },
-                  {
-                    "stack_text": {
-                      "type": "stack_panel",
-                      "size":["fill",
-                        "100%"],
-                      "controls":[{
-                        "label1": {
-                          "type": "stack_panel",
-                          "size": ["100%",
-                            "100%c"],
-                          "orientation": "horizontal",
-                          "controls":[{
-                            "dot": {
-                              "type": "panel",
-                              "size": [7,
-                                1],
-                              "layer": 32,
-                              "controls":[{
-                                "dott": {
-                                  "type": "image",
-                                  "size":[3,
-                                    3],
-                                  "offset":[0,
-                                    2.5],
-                                  "anchor_from": "left_middle",
-                                  "anchor_to": "left_middle",
-                                  "layer": 33,
-                                  "texture": "textures/ui/control_white"
-                                }
-                              }]
-                            }
-                          },
-                            {
-                              "label": {
-                                "type": "label",
-                                "text":"#text",
-                                "text_alignment": "left",
-                                "size":["fill",
-                                  "default"],
-                                "layer": 32,
-                                "font_scale_factor": 0.95,
-                                "bindings":[{
-                                  "binding_type": "view",
-                                  "source_control_name": "label1",
-                                  "source_property_name": "#text1",
-                                  "target_property_name": "#text",
-                                  "resolve_sibling_scope": true
-                                }]
-                              }
-                            }],
-                          "bindings":[{
-                            "binding_type": "view",
-                            "source_control_name": "stack_text",
-                            "source_property_name": "('§r'+#text_1)",
-                            "target_property_name": "#text1",
-                            "resolve_sibling_scope": true
-                          },
-                            {
-                              "binding_type": "view",
-                              "source_property_name": "(not((#text1-'§r') = ''))",
-                              "target_property_name": "#visible"
-                            }]
-                        }
-                      },
-                        {
-                          "label2": {
-                            "type": "stack_panel",
-                            "size": ["100%",
-                              "100%c"],
-                            "offset":[0,
-                              -4],
-                            "orientation": "horizontal",
-                            "controls":[{
-                              "dot": {
-                                "type": "panel",
-                                "size": [7,
-                                  1],
-                                "layer": 32,
-                                "controls":[{
-                                  "dott": {
-                                    "type": "image",
-                                    "size":[3,
-                                      3],
-                                    "anchor_from": "left_middle",
-                                    "anchor_to": "left_middle",
-                                    "offset":[0,
-                                      2.5],
-                                    "layer": 33,
-                                    "texture": "textures/ui/control_white"
-                                  }
-                                }]
-                              }
-                            },
-                              {
-                                "label": {
-                                  "type": "label",
-                                  "text":"#text",
-                                  "text_alignment": "left",
-                                  "size":["fill",
-                                    "default"],
-                                  "layer": 32,
-                                  "font_scale_factor": 0.95,
-                                  "bindings":[{
-                                    "binding_type": "view",
-                                    "source_control_name": "label2",
-                                    "source_property_name": "#text2",
-                                    "target_property_name": "#text",
-                                    "resolve_sibling_scope": true
-                                  }]
-                                }
-                              }],
-                            "bindings":[{
-                              "binding_type": "view",
-                              "source_control_name": "stack_text",
-                              "source_property_name": "('§r'+#text_2)",
-                              "target_property_name": "#text2",
-                              "resolve_sibling_scope": true
-                            },
-                              {
-                                "binding_type": "view",
-                                "source_property_name": "(not((#text2-'§r') = ''))",
-                                "target_property_name": "#visible"
-                              }]
-                          }
-                        },
-                        {
-                          "label3": {
-                            "type": "stack_panel",
-                            "size": ["100%",
-                              "100%c"],
-                            "offset":[0,
-                              -4],
-                            "orientation": "horizontal",
-                            "controls":[{
-                              "dot": {
-                                "type": "panel",
-                                "size": [7,
-                                  1],
-                                "layer": 32,
-                                "controls":[{
-                                  "dott": {
-                                    "type": "image",
-                                    "size":[3,
-                                      3],
-                                    "offset":[0,
-                                      2.5],
-                                    "anchor_from": "left_middle",
-                                    "anchor_to": "left_middle",
-                                    "layer": 33,
-                                    "texture": "textures/ui/control_white"
-                                  }
-                                }]
-                              }
-                            },
-                              {
-                                "label": {
-                                  "type": "label",
-                                  "text":"#text",
-                                  "text_alignment": "left",
-                                  "size":["fill",
-                                    "default"],
-                                  "layer": 32,
-                                  "font_scale_factor": 0.95,
-                                  "bindings":[{
-                                    "binding_type": "view",
-                                    "source_control_name": "label3",
-                                    "source_property_name": "#text3",
-                                    "target_property_name": "#text",
-                                    "resolve_sibling_scope": true
-                                  }]
-                                }
-                              }],
-                            "bindings":[{
-                              "binding_type": "view",
-                              "source_control_name": "stack_text",
-                              "source_property_name": "('§r'+#text_3)",
-                              "target_property_name": "#text3",
-                              "resolve_sibling_scope": true
-                            },
-                              {
-                                "binding_type": "view",
-                                "source_property_name": "(not((#text3-'§r') = ''))",
-                                "target_property_name": "#visible"
-                              }]
-                          }
-                        }],
-                      "bindings":[{
-                        "binding_type": "view",
-                        "source_control_name": "dialogue_stack",
-                        "source_property_name": "#dialog1",
-                        "target_property_name": "#text_1",
-                        "resolve_sibling_scope": true
-                      },
-                        {
-                          "binding_type": "view",
-                          "source_control_name": "dialogue_stack",
-                          "source_property_name": "#dialog2",
-                          "target_property_name": "#text_2",
-                          "resolve_sibling_scope": true
-                        },
-                        {
-                          "binding_type": "view",
-                          "source_control_name": "dialogue_stack",
-                          "source_property_name": "#dialog3",
-                          "target_property_name": "#text_3",
-                          "resolve_sibling_scope": true
-                        }]
-                    }
-                  }],
-                "bindings":[{
-                  "binding_type": "view",
-                  "source_control_name": "dialogue",
-                  "resolve_sibling_scope": true,
-                  "source_property_name": "#avatar",
-                  "target_property_name": "#icon"
-                },
-                  {
-                    "binding_type": "view",
-                    "source_control_name": "dialogue",
-                    "resolve_sibling_scope": true,
-                    "source_property_name": "#text1",
-                    "target_property_name": "#dialog1"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_control_name": "dialogue",
-                    "resolve_sibling_scope": true,
-                    "source_property_name": "#text2",
-                    "target_property_name": "#dialog2"
-                  },
-                  {
-                    "binding_type": "view",
-                    "source_control_name": "dialogue",
-                    "resolve_sibling_scope": true,
-                    "source_property_name": "#text3",
-                    "target_property_name": "#dialog3"
-                  }]
+                ]
               }
-            }],
-          "bindings":[{
-            "binding_type": "view",
-            "source_property_name": "(('%.7s' * #actt) = 'dialog:')",
-            "target_property_name": "#visible"
-          },
+            },
+            {
+              "box": {
+                "type": "panel",
+                "size": [
+                  280,
+                  64
+                ],
+                "controls": [
+                  {
+                    "background": {
+                      "type": "image",
+                      "layer": 1,
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#background",
+                          "target_property_name": "#texture",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "content": {
+                      "type": "stack_panel",
+                      "orientation": "horizontal",
+                      "size": [
+                        "100% - 10px",
+                        "100% - 10px"
+                      ],
+                      "layer": 2,
+                      "controls": [
+                        {
+                          "portrait": {
+                            "type": "panel",
+                            "size": [
+                              52,
+                              52
+                            ],
+                            "controls": [
+                              {
+                                "head_y": {
+                                  "type": "stack_panel",
+                                  "orientation": "vertical",
+                                  "size": [
+                                    44,
+                                    50
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    4,
+                                    1
+                                  ],
+                                  "controls": [
+                                    {
+                                      "rest": {
+                                        "type": "panel",
+                                        "size": [
+                                          44,
+                                          3
+                                        ],
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not (not((#pose - 'HU') = #pose)))",
+                                            "target_property_name": "#visible",
+                                            "source_control_name": "head_y",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "down": {
+                                        "type": "panel",
+                                        "size": [
+                                          44,
+                                          3
+                                        ],
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not((#pose - 'HD') = #pose))",
+                                            "target_property_name": "#visible",
+                                            "source_control_name": "head_y",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "head_x": {
+                                        "type": "stack_panel",
+                                        "orientation": "horizontal",
+                                        "size": [
+                                          50,
+                                          44
+                                        ],
+                                        "controls": [
+                                          {
+                                            "rest": {
+                                              "type": "panel",
+                                              "size": [
+                                                3,
+                                                44
+                                              ],
+                                              "bindings": [
+                                                {
+                                                  "binding_type": "view",
+                                                  "source_property_name": "(not (not((#pose - 'HL') = #pose)))",
+                                                  "target_property_name": "#visible",
+                                                  "source_control_name": "head_x",
+                                                  "resolve_sibling_scope": true
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "right": {
+                                              "type": "panel",
+                                              "size": [
+                                                3,
+                                                44
+                                              ],
+                                              "bindings": [
+                                                {
+                                                  "binding_type": "view",
+                                                  "source_property_name": "(not((#pose - 'HR') = #pose))",
+                                                  "target_property_name": "#visible",
+                                                  "source_control_name": "head_x",
+                                                  "resolve_sibling_scope": true
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "image": {
+                                              "type": "image",
+                                              "size": [
+                                                44,
+                                                44
+                                              ],
+                                              "layer": 4,
+                                              "keep_ratio": true,
+                                              "bindings": [
+                                                {
+                                                  "binding_type": "view",
+                                                  "source_property_name": "#icon",
+                                                  "target_property_name": "#texture",
+                                                  "source_control_name": "head_x",
+                                                  "resolve_sibling_scope": true
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ],
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "#pose",
+                                            "target_property_name": "#pose",
+                                            "source_control_name": "head_y",
+                                            "resolve_sibling_scope": true
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "#icon",
+                                            "target_property_name": "#icon",
+                                            "source_control_name": "head_y",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "bindings": [
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "#pose",
+                                      "target_property_name": "#pose",
+                                      "source_control_name": "portrait",
+                                      "resolve_sibling_scope": true
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "#icon",
+                                      "target_property_name": "#icon",
+                                      "source_control_name": "portrait",
+                                      "resolve_sibling_scope": true
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#pose",
+                                "target_property_name": "#pose",
+                                "source_control_name": "content",
+                                "resolve_sibling_scope": true
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#avatar",
+                                "target_property_name": "#icon",
+                                "source_control_name": "content",
+                                "resolve_sibling_scope": true
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not (#icon = ''))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "gap": {
+                            "type": "panel",
+                            "size": [
+                              4,
+                              1
+                            ]
+                          }
+                        },
+                        {
+                          "stack_text": {
+                            "type": "stack_panel",
+                            "size": [
+                              "fill",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "line1": {
+                                  "type": "stack_panel",
+                                  "orientation": "horizontal",
+                                  "size": [
+                                    "100%",
+                                    "100%c"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "controls": [
+                                    {
+                                      "dot": {
+                                        "type": "panel",
+                                        "size": [
+                                          7,
+                                          1
+                                        ],
+                                        "controls": [
+                                          {
+                                            "dott": {
+                                              "type": "image",
+                                              "size": [
+                                                3,
+                                                3
+                                              ],
+                                              "offset": [
+                                                0,
+                                                2.5
+                                              ],
+                                              "anchor_from": "left_middle",
+                                              "anchor_to": "left_middle",
+                                              "layer": 33,
+                                              "texture": "textures/ui/control_white"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "label": {
+                                        "type": "label",
+                                        "text": "#text",
+                                        "text_alignment": "left",
+                                        "size": [
+                                          "fill",
+                                          "default"
+                                        ],
+                                        "layer": 32,
+                                        "font_scale_factor": 0.95,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "#line",
+                                            "target_property_name": "#text",
+                                            "source_control_name": "line1",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "bindings": [
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "('§r'+#t1)",
+                                      "target_property_name": "#line",
+                                      "source_control_name": "stack_text",
+                                      "resolve_sibling_scope": true
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not((#line - '§r') = ''))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "line2": {
+                                  "type": "stack_panel",
+                                  "orientation": "horizontal",
+                                  "size": [
+                                    "100%",
+                                    "100%c"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    -4
+                                  ],
+                                  "controls": [
+                                    {
+                                      "dot": {
+                                        "type": "panel",
+                                        "size": [
+                                          7,
+                                          1
+                                        ],
+                                        "controls": [
+                                          {
+                                            "dott": {
+                                              "type": "image",
+                                              "size": [
+                                                3,
+                                                3
+                                              ],
+                                              "offset": [
+                                                0,
+                                                2.5
+                                              ],
+                                              "anchor_from": "left_middle",
+                                              "anchor_to": "left_middle",
+                                              "layer": 33,
+                                              "texture": "textures/ui/control_white"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "label": {
+                                        "type": "label",
+                                        "text": "#text",
+                                        "text_alignment": "left",
+                                        "size": [
+                                          "fill",
+                                          "default"
+                                        ],
+                                        "layer": 32,
+                                        "font_scale_factor": 0.95,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "#line",
+                                            "target_property_name": "#text",
+                                            "source_control_name": "line2",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "bindings": [
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "('§r'+#t2)",
+                                      "target_property_name": "#line",
+                                      "source_control_name": "stack_text",
+                                      "resolve_sibling_scope": true
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not((#line - '§r') = ''))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "line3": {
+                                  "type": "stack_panel",
+                                  "orientation": "horizontal",
+                                  "size": [
+                                    "100%",
+                                    "100%c"
+                                  ],
+                                  "offset": [
+                                    0,
+                                    -8
+                                  ],
+                                  "controls": [
+                                    {
+                                      "dot": {
+                                        "type": "panel",
+                                        "size": [
+                                          7,
+                                          1
+                                        ],
+                                        "controls": [
+                                          {
+                                            "dott": {
+                                              "type": "image",
+                                              "size": [
+                                                3,
+                                                3
+                                              ],
+                                              "offset": [
+                                                0,
+                                                2.5
+                                              ],
+                                              "anchor_from": "left_middle",
+                                              "anchor_to": "left_middle",
+                                              "layer": 33,
+                                              "texture": "textures/ui/control_white"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "label": {
+                                        "type": "label",
+                                        "text": "#text",
+                                        "text_alignment": "left",
+                                        "size": [
+                                          "fill",
+                                          "default"
+                                        ],
+                                        "layer": 32,
+                                        "font_scale_factor": 0.95,
+                                        "bindings": [
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "#line",
+                                            "target_property_name": "#text",
+                                            "source_control_name": "line3",
+                                            "resolve_sibling_scope": true
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "bindings": [
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "('§r'+#t3)",
+                                      "target_property_name": "#line",
+                                      "source_control_name": "stack_text",
+                                      "resolve_sibling_scope": true
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not((#line - '§r') = ''))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ]
+                                }
+                              }
+                            ],
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#dialog1",
+                                "target_property_name": "#t1",
+                                "source_control_name": "content",
+                                "resolve_sibling_scope": true
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#dialog2",
+                                "target_property_name": "#t2",
+                                "source_control_name": "content",
+                                "resolve_sibling_scope": true
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#dialog3",
+                                "target_property_name": "#t3",
+                                "source_control_name": "content",
+                                "resolve_sibling_scope": true
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#avatar",
+                          "target_property_name": "#avatar",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#pose",
+                          "target_property_name": "#pose",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#text1",
+                          "target_property_name": "#dialog1",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#text2",
+                          "target_property_name": "#dialog2",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#text3",
+                          "target_property_name": "#dialog3",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "bubble": {
+                      "type": "image",
+                      "size": [
+                        20,
+                        20
+                      ],
+                      "offset": [
+                        40,
+                        -10
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "layer": 40,
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#emote",
+                          "target_property_name": "#texture",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#pose",
+                          "target_property_name": "#p",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((not (#emote = '')) and (not (not((#p - ' B') = #p))) and (not (('%.1s' * #p) = 'B')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "bubble_big": {
+                      "type": "image",
+                      "size": [
+                        26,
+                        26
+                      ],
+                      "offset": [
+                        37,
+                        -16
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "layer": 40,
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#emote",
+                          "target_property_name": "#texture",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#pose",
+                          "target_property_name": "#p",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((not (#emote = '')) and ((not((#p - ' B') = #p)) or (('%.1s' * #p) = 'B')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "popup": {
+                      "type": "image",
+                      "texture": "textures/dialogue/background",
+                      "size": [
+                        "100%c + 16px",
+                        18
+                      ],
+                      "anchor_from": "top_middle",
+                      "anchor_to": "bottom_middle",
+                      "offset": [
+                        0,
+                        -8
+                      ],
+                      "layer": 30,
+                      "controls": [
+                        {
+                          "text": {
+                            "type": "label",
+                            "text": "#text",
+                            "layer": 32,
+                            "bindings": [
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#popup",
+                                "target_property_name": "#text",
+                                "source_control_name": "popup",
+                                "resolve_sibling_scope": true
+                              }
+                            ]
+                          }
+                        }
+                      ],
+                      "bindings": [
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "#popup",
+                          "target_property_name": "#popup",
+                          "source_control_name": "box",
+                          "resolve_sibling_scope": true
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (#popup = ''))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#background",
+                    "target_property_name": "#background",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#avatar",
+                    "target_property_name": "#avatar",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#text1",
+                    "target_property_name": "#text1",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#text2",
+                    "target_property_name": "#text2",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#text3",
+                    "target_property_name": "#text3",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#pose",
+                    "target_property_name": "#pose",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#emote",
+                    "target_property_name": "#emote",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "#popup",
+                    "target_property_name": "#popup",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            },
+            {
+              "shake_left": {
+                "type": "panel",
+                "size": [
+                  4,
+                  1
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not((#pose - 'SL') = #pose))",
+                    "target_property_name": "#visible",
+                    "source_control_name": "dialogue",
+                    "resolve_sibling_scope": true
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
             {
               "binding_type": "view",
-              "source_property_name": "(#actt - ('%.7s' * #actt))",
-              "target_property_name": "#dialogue_data"
+              "source_property_name": "(('%.7s' * #actt) = 'dialog:')",
+              "target_property_name": "#visible"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(('%.200s' * #dialogue_data) - '\t')",
+              "source_property_name": "(#actt - ('%.7s' * #actt))",
+              "target_property_name": "#data"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.200s' * #data) - '\t')",
               "target_property_name": "#background"
             },
             {
               "binding_type": "view",
-              "source_property_name": "((('%.400s' * #dialogue_data) - ('%.200s' * #dialogue_data)) - '\t')",
+              "source_property_name": "((('%.400s' * #data) - ('%.200s' * #data)) - '\t')",
               "target_property_name": "#avatar"
             },
             {
               "binding_type": "view",
-              "source_property_name": "((('%.800s' * #dialogue_data) - ('%.400s' * #dialogue_data)) - '\t')",
+              "source_property_name": "((('%.800s' * #data) - ('%.400s' * #data)) - '\t')",
               "target_property_name": "#text1"
             },
             {
               "binding_type": "view",
-              "source_property_name": "((('%.1200s' * #dialogue_data) - ('%.800s' * #dialogue_data)) - '\t')",
+              "source_property_name": "((('%.1200s' * #data) - ('%.800s' * #data)) - '\t')",
               "target_property_name": "#text2"
             },
             {
               "binding_type": "view",
-              "source_property_name": "((('%.1600s' * #dialogue_data) - ('%.1200s' * #dialogue_data)) - '\t')",
+              "source_property_name": "((('%.1600s' * #data) - ('%.1200s' * #data)) - '\t')",
               "target_property_name": "#text3"
-            }]
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.1620s' * #data) - ('%.1600s' * #data)) - '\t')",
+              "target_property_name": "#pose"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.1700s' * #data) - ('%.1620s' * #data)) - '\t')",
+              "target_property_name": "#emote"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((('%.1800s' * #data) - ('%.1700s' * #data)) - '\t')",
+              "target_property_name": "#popup"
+            }
+          ]
         }
-      }]
+      }
+    ]
+  },
+  "hud_screen@common.base_screen": {
+    "is_showing_menu": false,
+    "should_steal_mouse": true,
+    "low_frequency_rendering": true,
+    "absorbs_input": false,
+    "render_only_when_topmost": false,
+    "send_telemetry": false,
+    "always_accepts_input": true,
+    "$screen_animations": [],
+    "$background_animations": []
   }
-                              }
+}

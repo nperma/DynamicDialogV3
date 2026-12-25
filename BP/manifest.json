@@ -10,7 +10,7 @@
     },
     "header": {
         "name": "DynamicDialogV2 [EssPlugin]",
-        "description": "Dialogue text §e1.21.100+",
+        "description": "Dialogue text \u00a7e1.21.100+",
         "min_engine_version": [
             1,
             21,
@@ -19,7 +19,7 @@
         "uuid": "a4a59566-e822-4fb8-93da-76527197e1e3",
         "version": [
             1,
-            0,
+            3,
             0
         ]
     },
@@ -30,7 +30,7 @@
             "uuid": "75455869-df9d-4018-dd40-c0169d545578",
             "version": [
                 1,
-                0,
+                3,
                 0
             ],
             "language": "javascript",
@@ -43,10 +43,14 @@
             "version": "2.0.0"
         },
         {
+            "module_name": "@minecraft/server-ui",
+            "version": "2.0.0"
+        },
+        {
             "uuid": "81c10216-c2e2-446b-96d2-c8110e14604e",
             "version": [
                 1,
-                0,
+                3,
                 0
             ]
         }
