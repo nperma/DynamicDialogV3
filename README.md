@@ -52,6 +52,7 @@ system.sendScriptEvent(
 | `dialog:text` | Show dialog parsed from the message payload |
 | `dialog:scene` | Play a scene from `scripts/scenes.js`, e.g. `showcase` |
 | `dialog:message1` | Play the built-in example dialogue |
+| `dialog:story` | Play a named story from `scripts/stories.js`, e.g. `bread` |
 
 ### `dialog:text` Payload
 
@@ -156,6 +157,18 @@ Inline example:
 
 ---
 
+## Stories
+
+`dialog:story` plays a multi-dialogue story from `scripts/stories.js`:
+
+```mcfunction
+/scriptevent dialog:story bread
+```
+
+Stories are plain `dialog:text` payloads joined with `&&`, so they support named nodes (`start::`, `story::`, `clue::`, ...), inline buttons `{{...}}`, avatars, and voices.
+
+---
+
 ## Scenes
 
 `dialog:scene` loads a flow from `scripts/scenes.js`.
@@ -230,6 +243,7 @@ BP/
     config.js
     effects.js
     scenes.js
+    stories.js
     examples.js
     calculatedTick.js
     dialog/

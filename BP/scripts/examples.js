@@ -15,7 +15,7 @@ export async function playExample(player) {
   for (const [lines, avatar = "textures/dialogue/default"] of SCRIPT) {
     await showDialog(player, { lines, avatar, voice: "" });
   }
-  //await system.waitTicks(70);
-  //player.runCommand('ctitle "Qssentials V1.1" "Addon Timpa + Bayar = Murahan"');
- // player.playSound("random.anvil_break");
+  await system.waitTicks(70);
+  player.runCommand('ctitle "Qssentials V1.1" "Addon Timpa + Bayar = Murahan"');
+  player.playSound("random.anvil_break");
 }

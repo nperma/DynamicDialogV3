@@ -2,6 +2,7 @@ import { system } from "@minecraft/server";
 import { runFlow, showScene } from "./dialog/flow.js";
 import { parseMessage } from "./dialog/message.js";
 import { playExample } from "./examples.js";
+import { stories } from "./stories.js";
 
 //register for support Qssentials
 system.runTimeout(
@@ -37,7 +38,11 @@ async function showFromMessage(player, message) {
 const HANDLERS = {
   "dialog:text": showFromMessage,
   "dialog:scene": (player, message) => showScene(player, message.trim()),
-  "dialog:message1": playExample
+  "dialog:message1": playExample,
+  "dialog:story": async (player, message) => {
+    const story = stories[message.trim()];
+    if (story) await showFromMessage(player, story);
+  }
 };
 
 system.afterEvents.scriptEventReceive.subscribe(({ id, sourceEntity, message }) => {

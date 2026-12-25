@@ -8,14 +8,13 @@ const TOKEN =
  */
 export function parseText(input, voice) {
   const steps = [];
-  const push = (text, wait, sound) => steps.push({ text, wait: Number(wait), sound: sound || voice });
 
   for (const { 0: raw, groups: g } of input.matchAll(TOKEN)) {
     if (g.effect) steps.push({ effect: g.effect, wait: 1 });
-    else if (g.instant) push(g.instant, 1, g.instantSound);
-    else if (g.timed) push(g.timed, g.ticks, g.timedSound);
-    else if (g.typed) for (const char of g.typed) push(char, g.delay, g.typedSound);
-    else push(raw, 1);
+    else if (g.instant) steps.push({ text: g.instant, wait: 1, sound: g.instantSound || voice });
+    else if (g.timed) steps.push({ text: g.timed, wait: Number(g.ticks), sound: g.timedSound || voice });
+    else if (g.typed) for (const char of g.typed) steps.push({ text: char, wait: Number(g.delay), sound: g.typedSound || voice });
+    else steps.push({ text: raw, wait: 1, sound: voice });
   }
 
   return steps;
